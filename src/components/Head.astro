@@ -1,0 +1,180 @@
+---
+const { head, entry, id } = Astro.locals.starlightRoute;
+
+const siteOrigin = "https://os-optics.org";
+const pathname = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(pathname, siteOrigin).toString();
+
+const data = entry?.data ?? {};
+const title = data.title ?? "OS Optics";
+const description =
+  data.description ??
+  "MIT-licensed Python optical design engine, verifiable patent lens benchmarks, and AI-agent optical engineering workflows.";
+const ogImage = data.ogImage ?? data.patent?.heroImageUrl;
+
+const isHome = pathname === "/" || id === "" || id === "index";
+
+const orgNode = {
+  "@type": "Organization",
+  "@id": `${siteOrigin}/#organization`,
+  name: "OS Optics",
+  url: siteOrigin,
+  sameAs: [
+    "https://github.com/JunLin615/os-optics",
+    "https://github.com/JunLin615/os-optics-kit",
+    "https://github.com/JunLin615/os-optics-lens",
+    "https://pypi.org/project/os-optics/",
+    "https://opensci-optics.com/",
+  ],
+};
+
+const softwareNode = {
+  "@type": "SoftwareApplication",
+  "@id": `${siteOrigin}/#software`,
+  name: "OS Optics",
+  alternateName: "os-optics",
+  applicationCategory: "DeveloperApplication",
+  applicationSubCategory: "Optical Engineering & Ray Tracing",
+  operatingSystem: "Windows, Linux, macOS",
+  softwareRequirements: "Python",
+  license: "https://opensource.org/licenses/MIT",
+  url: siteOrigin,
+  downloadUrl: "https://pypi.org/project/os-optics/",
+  codeRepository: "https://github.com/JunLin615/os-optics",
+  description:
+    "Pure-Python MIT-licensed optical design and physical simulation engine covering multi-element imaging lenses and 3D free-space / quantum optical benches.",
+  publisher: { "@id": `${siteOrigin}/#organization` },
+};
+
+const graph: Record<string, unknown>[] = [];
+
+if (isHome) {
+  graph.push(orgNode, softwareNode, {
+    "@type": "WebSite",
+    "@id": `${siteOrigin}/#website`,
+    url: siteOrigin,
+    name: "OS Optics",
+    inLanguage: "en",
+    publisher: { "@id": `${siteOrigin}/#organization` },
+  });
+} else {
+  const segments = pathname.split("/").filter(Boolean);
+  const breadcrumbItems = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${siteOrigin}/`,
+    },
+  ];
+  let acc = "";
+  segments.forEach((seg, idx) => {
+    acc += `/${seg}`;
+    const isLast = idx === segments.length - 1;
+    const label = isLast
+      ? title
+      : seg.charAt(0).toUpperCase() + seg.slice(1).replace(/-/g, " ");
+    breadcrumbItems.push({
+      "@type": "ListItem",
+      position: idx + 2,
+      name: label,
+      item: `${siteOrigin}${acc}/`,
+    });
+  });
+
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbItems,
+  });
+
+  const articleNode: Record<string, unknown> = {
+    "@type": "TechArticle",
+    headline: title,
+    description,
+    url: canonicalUrl,
+    inLanguage: "en",
+    author: { "@id": `${siteOrigin}/#organization`, "@type": "Organization", name: "OS Optics" },
+    publisher: { "@id": `${siteOrigin}/#organization`, "@type": "Organization", name: "OS Optics" },
+  };
+  if (ogImage) articleNode.image = ogImage;
+  if (data.publishedAt) articleNode.datePublished = new Date(data.publishedAt).toISOString();
+  if (data.updatedAt) articleNode.dateModified = new Date(data.updatedAt).toISOString();
+  graph.push(articleNode);
+
+  if (data.patent) {
+    const p = data.patent;
+    const distributions: Record<string, unknown>[] = [];
+    if (p.r2BundleUrl) {
+      distributions.push({
+        "@type": "DataDownload",
+        encodingFormat: "application/json",
+        contentUrl: p.r2BundleUrl,
+        name: `${p.publicationId} full optical metrics & prescription bundle (JSON)`,
+      });
+    }
+    if (p.r2PrescriptionCsvUrl) {
+      distributions.push({
+        "@type": "DataDownload",
+        encodingFormat: "text/csv",
+        contentUrl: p.r2PrescriptionCsvUrl,
+        name: `${p.publicationId} surface prescription table (CSV)`,
+      });
+    }
+    if (p.r2MtfCsvUrl) {
+      distributions.push({
+        "@type": "DataDownload",
+        encodingFormat: "text/csv",
+        contentUrl: p.r2MtfCsvUrl,
+        name: `${p.publicationId} diffraction MTF dataset (CSV)`,
+      });
+    }
+
+    const datasetNode: Record<string, unknown> = {
+      "@type": "Dataset",
+      name: `${p.publicationId} Optical Benchmark Dataset`,
+      description,
+      url: canonicalUrl,
+      identifier: p.publicationId,
+      license: "https://opensource.org/licenses/MIT",
+      creator: { "@type": "Organization", name: "OS Optics", url: siteOrigin },
+      isAccessibleForFree: true,
+    };
+    if (distributions.length > 0) datasetNode.distribution = distributions;
+    if (p.patentUrl) datasetNode.isBasedOn = p.patentUrl;
+    graph.push(datasetNode);
+
+    if (p.githubRecordUrl) {
+      graph.push({
+        "@type": "SoftwareSourceCode",
+        name: `${p.publicationId} OS Optics Python Reproduction`,
+        programmingLanguage: "Python",
+        codeRepository: p.githubRecordUrl,
+        runtimePlatform: "os-optics",
+        license: "https://opensource.org/licenses/MIT",
+      });
+    }
+  } else if (data.codeRepoUrl) {
+    graph.push({
+      "@type": "SoftwareSourceCode",
+      name: title,
+      programmingLanguage: "Python",
+      codeRepository: data.codeRepoUrl,
+      license: "https://opensource.org/licenses/MIT",
+    });
+  }
+}
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": graph,
+});
+---
+
+{head.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}
+{ogImage && <meta property="og:image" content={ogImage} />}
+{ogImage && <meta name="twitter:image" content={ogImage} />}
+<script type="application/ld+json" set:html={jsonLd} />

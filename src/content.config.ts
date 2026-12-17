@@ -1,0 +1,46 @@
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { docsLoader } from "@astrojs/starlight/loaders";
+import { docsSchema } from "@astrojs/starlight/schema";
+
+const patentSchema = z.object({
+  publicationId: z.string().min(3),
+  assignee: z.string().optional(),
+  patentUrl: z.string().url().optional(),
+  collectionId: z.string().min(1),
+  recordId: z.string().min(1),
+  siblingRecordIds: z.array(z.string()).default([]),
+  claimMode: z.enum(["patent_reference", "native_study"]).default("patent_reference"),
+  eflMm: z.union([z.number(), z.string()]),
+  fNumber: z.union([z.number(), z.string()]),
+  halfFieldDeg: z.union([z.number(), z.string()]).optional(),
+  elementCount: z.number().int().positive().optional(),
+  groupCount: z.number().int().positive().optional(),
+  asphereCount: z.number().int().nonnegative().optional(),
+  totalTrackMm: z.union([z.number(), z.string()]).optional(),
+  format: z.string().optional(),
+  heroImageUrl: z.string().url().optional(),
+  r2BundleUrl: z.string().url().optional(),
+  r2PrescriptionCsvUrl: z.string().url().optional(),
+  r2MtfCsvUrl: z.string().url().optional(),
+  githubRecordUrl: z.string().url().optional(),
+  engineVersion: z.string().optional(),
+});
+
+export const collections = {
+  docs: defineCollection({
+    loader: docsLoader(),
+    schema: docsSchema({
+      extend: z.object({
+        section: z
+          .enum(["home", "docs", "patents", "guides", "challenges", "releases"])
+          .optional(),
+        publishedAt: z.coerce.date().optional(),
+        updatedAt: z.coerce.date().optional(),
+        ogImage: z.string().url().optional(),
+        codeRepoUrl: z.string().url().optional(),
+        patent: patentSchema.optional(),
+      }),
+    }),
+  }),
+};

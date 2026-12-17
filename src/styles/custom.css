@@ -1,0 +1,41 @@
+/* Clean scientific palette & light-canvas framing for R2 optical plots */
+:root {
+  --sl-color-accent-low: #e0f2fe;
+  --sl-color-accent: #0369a1;
+  --sl-color-accent-high: #0c4a6e;
+}
+
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #0c4a6e;
+  --sl-color-accent: #38bdf8;
+  --sl-color-accent-high: #bae6fd;
+}
+
+/* Ensure light-theme optical diagrams from R2 stay crisp in both light & dark modes */
+.sl-markdown-content img[src*="assets.os-optics.org"],
+.optical-figure img {
+  background-color: #ffffff;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  height: auto;
+}
+
+/* Compact, readable optical specification tables */
+.sl-markdown-content table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native collapsible prescription blocks (SEO/GEO safe, zero hidden CSS) */
+.sl-markdown-content details {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+
+.sl-markdown-content details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
