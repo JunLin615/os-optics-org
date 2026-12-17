@@ -25,6 +25,7 @@ export default defineConfig({
       customCss: ["./src/styles/custom.css"],
       components: {
         Head: "./src/components/Head.astro",
+        Header: "./src/components/Header.astro",
         Hero: "./src/components/Hero.astro",
       },
       social: [
@@ -34,9 +35,6 @@ export default defineConfig({
           href: "https://github.com/JunLin615/os-optics",
         },
       ],
-      editLink: {
-        baseUrl: "https://github.com/JunLin615/os-optics-org/edit/main/",
-      },
       sidebar: [
         {
           label: "Documentation",

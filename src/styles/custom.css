@@ -95,7 +95,7 @@
 .optics-h1 {
   margin: 0;
   font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-  line-height: 1.08;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 700;
   color: var(--optics-ink);
@@ -104,6 +104,8 @@
 
 .optics-h1-accent {
   display: block;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.1em;
   background: linear-gradient(110deg, #0284c7 0%, #0d9488 55%, #0369a1 100%);
   -webkit-background-clip: text;
   background-clip: text;

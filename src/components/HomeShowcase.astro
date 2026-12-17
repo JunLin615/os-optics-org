@@ -61,13 +61,13 @@ const plates = [
     href: "/challenges/",
   },
   {
-    code: "PLATE 04 · INDUSTRIAL HIGH-NA OPTICS",
-    title: "Semiconductor RDL Wafer Inspection Objective",
+    code: "PLATE 04 · MONTE CARLO TOLERANCE CLOSURE",
+    title: "128-Trial As-Built Manufacturing Yield Analysis",
     summary:
-      "High-NA 3D green ray trace verified up to 1,000 lp/mm diffraction MTF with Airy PSF evaluation and 2 µm wafer-defect imaging simulation.",
-    specs: ["High-NA Objective", "1,000 lp/mm MTF", "2 µm Defect Sim", "3D Ray Trace"],
-    img: "https://assets.os-optics.org/site/v1/case-rdl-3d.webp",
-    alt: "3D optical rendering of a semiconductor RDL inspection objective with green ray bundles passing through multi-element glass optics.",
+      "Statistical diffraction MTF verification at 40 lp/mm across perturbed optical fabrication budgets, quantifying production yield against the [0.6, 1.0] specification band.",
+    specs: ["40 lp/mm MTF", "128 MC Trials", "[0.6, 1.0] Target", "As-Built Yield"],
+    img: "https://assets.os-optics.org/site/v1/case-18mm-tolerance.webp",
+    alt: "Monte Carlo tolerance histogram of 128 trials showing lowest optical MTF at 40 lp/mm across tested fields and orientations against the 0.6 to 1.0 target specification band.",
     href: "/guides/",
   },
 ];
@@ -143,8 +143,8 @@ const modules = [
       <p class="section-kicker">VERIFIED EVIDENCE</p>
       <h2 class="section-title">Real Optical Telemetry, Never Decorative Renders</h2>
       <p class="section-sub">
-        Every figure below is computed directly by <code>os-optics</code> and served as lightweight WebP from
-        <code>assets.os-optics.org</code>, backed by reproducible Python scripts and open datasets.
+        Every figure below is computed directly by <code>os-optics</code> from deterministic Python
+        prescriptions, backed by reproducible scripts and open numerical datasets.
       </p>
     </div>
 

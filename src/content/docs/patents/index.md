@@ -12,7 +12,7 @@ The **OS Optics Patent Benchmark Library** provides reproducible, physics-verifi
 ## What Every Benchmark Page Includes
 
 - **First-order optical specifications**: Effective focal length (EFL), F-number, half-field angle, total track length, element/group count, and asphere count.
-- **2D optical cross-sections and aberration plots**: Light-theme WebP diagrams served globally from `https://assets.os-optics.org/`.
+- **2D optical cross-sections and aberration plots**: High-resolution light-theme diagrams served globally from `https://assets.os-optics.org/`.
 - **Human- and AI-readable numeric tables**: Compact MTF, RMS spot, and distortion summaries directly under each figure, plus complete surface prescriptions inside native `<details>` blocks.
 - **Patent-family clustering**: Multiple embodiments from the same patent family are consolidated onto a single canonical benchmark page with separate machine-readable datasets for each embodiment.
 - **Direct raw dataset downloads**: CORS-enabled `bundle.json`, `prescription.csv`, and `mtf_freq.csv` files hosted on Cloudflare R2.

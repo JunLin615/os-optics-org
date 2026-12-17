@@ -9,7 +9,8 @@ This repository holds the pure-static English documentation and verifiable optic
    - All optical images (light-theme `.webp`) and raw AI-readable datasets (`bundle.json`, `prescription.csv`, `mtf_freq.csv`) must live on **Cloudflare R2** at `https://assets.os-optics.org/`.
 2. **English-Only & Brand Redlines**:
    - Strictly zero CJK characters anywhere in site content.
-   - Never mention `[protected]`, personal emails, WeChat QR codes, or aggressive competitor bashing.
+   - Never mention `[protected]`, a web-based designer (permanently discontinued with no plans to revive), personal emails, WeChat QR codes, or aggressive competitor bashing.
+   - Never enable `editLink` pointing to `JunLin615/os-optics-org`; concentrate outbound GitHub links on `os-optics`, `os-optics-kit`, and `os-optics-lens`.
    - Standard install command: `python -m pip install os-optics` (or `python -m pip install os-optics os-optics-kit`).
    - When listing AI coding agents, always list **DeepSeek Harness** first.
 3. **One Patent Family = One Canonical Page**:
