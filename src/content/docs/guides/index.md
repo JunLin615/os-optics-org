@@ -9,7 +9,7 @@ sidebar:
 
 This section hosts comparative optical engineering guides synthesized from real multi-lens simulation datasets in OS Optics.
 
-Topics rolling out across Phase 0 and Phase 1 include:
+Key engineering topics covered in this library:
 
 - **Tooling comparisons**: Objective engineering comparisons between OS Optics, Zemax OpticStudio, CODE V, Optiland, and RayOptics.
 - **Cross-lens architecture hubs**: Side-by-side MTF, distortion, glass-map, and total-track comparisons across full-frame fast primes, wide-angle retrofocus designs, mobile telephoto optics, and machine-vision lenses.

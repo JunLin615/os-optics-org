@@ -9,7 +9,7 @@ sidebar:
 
 Every case study in this section documents a complete optical design or verification workflow—including constraints, architecture trade-offs, full performance metrics, and reproducible Python code in `os-optics`.
 
-Planned flagship studies:
+Featured engineering case studies:
 
 1. **85mm Full-Frame All-Spherical Portrait Benchmark** — Commercial glass-catalog optimization compared directly against digitized Canon RF 85mm f/2 diffraction MTF curves.
 2. **18mm f/2 Full-Frame Ultra-Wide Design & Tolerance Closure** — 14-element, 12-group competition-grade lens with 128-run Monte Carlo MTF tolerance verification and mechanical barrel envelope checks.

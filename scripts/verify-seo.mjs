@@ -90,9 +90,19 @@ for (const file of htmlFiles) {
     errors.push(`[${rel}] Found CJK characters in English-only site`);
   }
 
-  // Redline check: never leak [protected]
-  if (/\[protected\]/i.test(stripped)) {
-    errors.push(`[${rel}] Forbidden string '[protected]' found`);
+  // Redline & internal-leak check: never leak [protected], internal SEO rules, or discontinued products
+  const forbiddenPatterns = [
+    { re: /\[protected\]/i, label: "[protected]" },
+    { re: /zero hidden text/i, label: "internal SEO rule ('Zero Hidden Text')" },
+    { re: /\bphase\s+[0-3]\b/i, label: "internal rollout phase ('Phase 0-3')" },
+    { re: /\bcloudflare\s+r2\b/i, label: "internal storage vendor ('Cloudflare R2')" },
+    { re: /\bweb\s+designer\b/i, label: "discontinued product ('Web Designer')" },
+    { re: /\bcanonical\s+benchmark\s+page\b/i, label: "internal SEO jargon ('canonical benchmark page')" },
+  ];
+  for (const { re, label } of forbiddenPatterns) {
+    if (re.test(stripped)) {
+      errors.push(`[${rel}] Forbidden/internal phrase leaked to public HTML: ${label}`);
+    }
   }
 
   // Warn if title exceeds 70 chars (Starlight appends "| OS Optics")
