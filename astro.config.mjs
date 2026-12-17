@@ -10,6 +10,11 @@ export default defineConfig({
       title: "OS Optics",
       description:
         "MIT-licensed Python optical design engine, verifiable patent lens benchmarks, and AI-agent optical engineering workflows.",
+      favicon: "/favicon.svg",
+      logo: {
+        src: "./src/assets/logo.svg",
+        alt: "OS Optics Emblem",
+      },
       defaultLocale: "root",
       locales: {
         root: {
@@ -20,6 +25,7 @@ export default defineConfig({
       customCss: ["./src/styles/custom.css"],
       components: {
         Head: "./src/components/Head.astro",
+        Hero: "./src/components/Hero.astro",
       },
       social: [
         {

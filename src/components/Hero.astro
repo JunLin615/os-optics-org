@@ -1,0 +1,75 @@
+---
+import DefaultHero from "@astrojs/starlight/components/Hero.astro";
+
+const { entry, id } = Astro.locals.starlightRoute;
+const isHome = id === "" || id === "index" || entry?.data?.section === "home";
+---
+
+{isHome ? (
+  <section class="optics-hero not-content">
+    <div class="optics-hero-grid" aria-hidden="true"></div>
+    <div class="optics-hero-inner">
+      <div class="optics-eyebrow">
+        <span class="optics-dot" aria-hidden="true"></span>
+        <span>MIT Open-Source</span>
+        <span class="sep">/</span>
+        <span>Pure Python</span>
+        <span class="sep">/</span>
+        <span>Verifiable Optical Benchmarks</span>
+      </div>
+
+      <h1 id="_top" data-page-title class="optics-h1">
+        Optical Engineering, Written in Python.
+        <span class="optics-h1-accent">Verified by Physics.</span>
+      </h1>
+
+      <p class="optics-lead">
+        <strong>OS Optics</strong> (<code>os-optics</code>) brings general-purpose agents to optical
+        engineering—unifying multi-element imaging lens prescriptions, verifiable patent
+        reproductions, and 160-element 3D quantum optical benches in one stateless runtime.
+      </p>
+
+      <div class="optics-cta-row">
+        <a class="optics-btn optics-btn-primary" href="/docs/">
+          <span>Read Documentation</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="optics-btn optics-btn-secondary" href="/patents/">
+          <span>Browse Patent Benchmarks</span>
+        </a>
+        <div class="optics-pip-pill" role="region" aria-label="Install command">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code id="pip-install-cmd">python -m pip install os-optics</code>
+          <button
+            type="button"
+            class="copy-btn"
+            aria-label="Copy pip install command"
+            onclick="navigator.clipboard?.writeText('python -m pip install os-optics').then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1600);})"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <figure class="optics-hero-plate">
+        <div class="plate-frame">
+          <img
+            src="https://assets.os-optics.org/site/v1/hero-dual-light.webp"
+            alt="Dual optical simulation plate: left shows a multi-element wide-angle glass lens with 3D chromatic ray tracing; right shows a 1.96-meter 160-element Rubidium-87 cold-atom 3D free-space optical bench."
+            width="1600"
+            height="620"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="plate-caption-dual">
+          <span><strong>Fig. 01A</strong> · Sequential multi-element lens with chromatic 3D ray fans</span>
+          <span><strong>Fig. 01B</strong> · Non-sequential 1.96 m Rb-87 cold-atom 3D optical bench</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+) : (
+  <DefaultHero />
+)}

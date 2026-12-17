@@ -1,0 +1,245 @@
+---
+const metrics = [
+  { value: "MIT", label: "Permissive Open Core", detail: "Zero GUI seat locks" },
+  { value: "2,500+", label: "Lens Library Records", detail: "Patents & classic optical studies" },
+  { value: "160+", label: "3D Quantum Bench Entities", detail: "Free-space, MOT, tweezers, cavities" },
+  { value: "100%", label: "Reproducible in Python", detail: "Raw JSON & CSV telemetry on R2" },
+];
+
+const pillars = [
+  {
+    num: "01",
+    title: "One Engine, Two Optical Realms",
+    body: "Design multi-element imaging prescriptions—aspheres, freeforms, commercial glass catalogs, diffraction MTF, PSF, and Monte Carlo tolerances—alongside 3D free-space and quantum benches in a single Python package.",
+  },
+  {
+    num: "02",
+    title: "Stateless & Agent-Native",
+    body: "Pure Python with no desktop GUI locks or opaque binary sessions. Launch dozens of parallel workers or autonomous agent loops natively with DeepSeek Harness, Claude Code, Codex, Cursor, WorkBuddy, and ChatGPT.",
+  },
+  {
+    num: "03",
+    title: "Honest Physical Boundaries",
+    body: "Nominal model outputs, strict analytical bounds, and out-of-scope regimes stay cleanly separated. When a target crosses physical model validity, the solver flags it explicitly instead of faking a pass.",
+  },
+  {
+    num: "04",
+    title: "Open Scientific Interop",
+    body: "Keep the core dependency footprint lean while connecting seamlessly via os-optics interop to SciPy, Optuna, SALib, LightPipes, prysm, POPPY, QuTiP, ARC, Perceval, Piquasso, Meep, and grcwa.",
+  },
+];
+
+const plates = [
+  {
+    code: "PLATE 01 · COMMERCIAL BENCHMARK",
+    title: "85 mm All-Spherical Portrait Objective vs. Canon RF 85mm f/2",
+    summary:
+      "Commercial glass-catalog optimization verified with polychromatic diffraction MTF at 10 and 30 lp/mm across a 21.63 mm full-frame image height.",
+    specs: ["85 mm", "All-Spherical", "10 & 30 lp/mm MTF", "Commercial Glass"],
+    img: "https://assets.os-optics.org/site/v1/case-85mm-canon-mtf.webp",
+    alt: "Polychromatic diffraction MTF at 10 and 30 lp/mm comparing an OS Optics 85 mm all-spherical portrait lens candidate against digitized Canon RF 85mm f/2 measurements across image height.",
+    href: "/challenges/",
+  },
+  {
+    code: "PLATE 02 · ULTRA-WIDE TOLERANCE CLOSURE",
+    title: "18 mm f/2 Full-Frame Retrofocus Prototype",
+    summary:
+      "14 glass elements in 12 groups spanning a 49.6° half-field of view, closed with 128-trial Monte Carlo MTF tolerance budgets and barrel envelope checks.",
+    specs: ["18 mm f/2", "14 Elements / 12 Groups", "49.6° Half-FOV", "128 MC Trials"],
+    img: "https://assets.os-optics.org/site/v1/case-18mm-layout.webp",
+    alt: "2D meridional optical cross-section of a 14-element 12-group 18 mm f/2 full-frame wide-angle lens tracing rays from 0 degrees to 49.6 degrees half-field.",
+    href: "/challenges/",
+  },
+  {
+    code: "PLATE 03 · 3D QUANTUM OPTICAL BENCH",
+    title: "1.96 m Rubidium-87 Cold-Atom Platform",
+    summary:
+      "Non-sequential 3D assembly integrating MOT beams, 4×4 optical tweezer arrays, Rydberg excitation, fluorescence collection, and 3D pointing tolerances.",
+    specs: ["160+ Entities", "1.96 m Bench", "4×4 Tweezers", "3D Tolerances"],
+    img: "https://assets.os-optics.org/site/v1/case-rb87-platform.webp",
+    alt: "Global 3D view of a 1.96-meter Rubidium-87 cold-atom free-space optical bench containing over 160 mirrors, lenses, beamsplitters, and multi-wavelength beam paths.",
+    href: "/challenges/",
+  },
+  {
+    code: "PLATE 04 · INDUSTRIAL HIGH-NA OPTICS",
+    title: "Semiconductor RDL Wafer Inspection Objective",
+    summary:
+      "High-NA 3D green ray trace verified up to 1,000 lp/mm diffraction MTF with Airy PSF evaluation and 2 µm wafer-defect imaging simulation.",
+    specs: ["High-NA Objective", "1,000 lp/mm MTF", "2 µm Defect Sim", "3D Ray Trace"],
+    img: "https://assets.os-optics.org/site/v1/case-rdl-3d.webp",
+    alt: "3D optical rendering of a semiconductor RDL inspection objective with green ray bundles passing through multi-element glass optics.",
+    href: "/guides/",
+  },
+];
+
+const modules = [
+  {
+    path: "/docs/",
+    title: "Official Documentation",
+    desc: "Installation, Python API quickstart, Agent/MCP playbooks, and objective comparisons against Zemax, CODE V, Optiland, and RayOptics.",
+  },
+  {
+    path: "/patents/",
+    title: "Patent Benchmarks",
+    desc: "Verifiable reconstructions of published lens patents with 2D layouts, diffraction MTF tables, full prescriptions, and raw JSON/CSV datasets.",
+  },
+  {
+    path: "/guides/",
+    title: "Engineering Guides",
+    desc: "Cross-lens architectural studies, glass-map analyses, aberration diagnostics, and multi-configuration zoom design references.",
+  },
+  {
+    path: "/challenges/",
+    title: "Design Challenges",
+    desc: "Deep engineering write-ups covering commercial lens benchmarks, competition-grade wide-angle designs, IODC classics, and quantum benches.",
+  },
+  {
+    path: "/releases/",
+    title: "Release Notes",
+    desc: "Changelogs, solver milestones, and reproducible verification updates across os-optics, os-optics-kit, and os-optics-lens.",
+  },
+];
+---
+
+<div class="optics-home not-content">
+  <!-- Telemetry Strip -->
+  <section class="optics-section optics-metrics-strip" aria-label="Ecosystem key figures">
+    <div class="metrics-grid">
+      {metrics.map((m) => (
+        <div class="metric-cell">
+          <div class="metric-value">{m.value}</div>
+          <div class="metric-label">{m.label}</div>
+          <div class="metric-detail">{m.detail}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Four Pillars -->
+  <section class="optics-section">
+    <div class="section-header">
+      <p class="section-kicker">ARCHITECTURE</p>
+      <h2 class="section-title">Built for Physicists, Software Engineers, and Autonomous Agents</h2>
+      <p class="section-sub">
+        Traditional optical CAD tools trap lens prescriptions inside proprietary binaries and single-seat GUIs.
+        OS Optics treats optical systems as deterministic, version-controlled Python artifacts.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      {pillars.map((p) => (
+        <article class="pillar-card">
+          <div class="pillar-num">{p.num}</div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Visual Proof Gallery -->
+  <section class="optics-section">
+    <div class="section-header">
+      <p class="section-kicker">VERIFIED EVIDENCE</p>
+      <h2 class="section-title">Real Optical Telemetry, Never Decorative Renders</h2>
+      <p class="section-sub">
+        Every figure below is computed directly by <code>os-optics</code> and served as lightweight WebP from
+        <code>assets.os-optics.org</code>, backed by reproducible Python scripts and open datasets.
+      </p>
+    </div>
+
+    <div class="plates-grid">
+      {plates.map((plate) => (
+        <a class="plate-card" href={plate.href}>
+          <div class="plate-media">
+            <img
+              src={plate.img}
+              alt={plate.alt}
+              width="1280"
+              height="760"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="plate-body">
+            <div class="plate-code">{plate.code}</div>
+            <h3>{plate.title}</h3>
+            <p>{plate.summary}</p>
+            <div class="plate-specs">
+              {plate.specs.map((s) => (
+                <span>{s}</span>
+              ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Five-Module Atlas -->
+  <section class="optics-section">
+    <div class="section-header">
+      <p class="section-kicker">SITE ATLAS</p>
+      <h2 class="section-title">Five Structured Entry Points on os-optics.org</h2>
+    </div>
+
+    <div class="atlas-grid">
+      {modules.map((mod) => (
+        <a class="atlas-card" href={mod.path}>
+          <div class="atlas-path"><code>{mod.path}</code></div>
+          <h3>{mod.title}</h3>
+          <p>{mod.desc}</p>
+          <span class="atlas-arrow">Explore →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Machine-Readable GEO Protocol Console -->
+  <section class="optics-section">
+    <div class="geo-console">
+      <div class="geo-console-copy">
+        <p class="section-kicker geo-kicker">HUMAN &amp; MACHINE READABLE</p>
+        <h2>Zero Hidden Text. Direct Raw Optical Data for Humans and AI Agents.</h2>
+        <p>
+          Every benchmark on <code>os-optics.org</code> pairs visual optical diagrams with compact Markdown
+          metric summaries, native <code>&lt;details&gt;</code> surface prescriptions, schema.org
+          <code>Dataset</code> metadata, and CORS-enabled raw JSON/CSV downloads on Cloudflare R2.
+        </p>
+        <div class="geo-links">
+          <a href="/llms.txt"><code>/llms.txt</code></a>
+          <a href="/patents/index.json"><code>/patents/index.json</code></a>
+          <a href="https://assets.os-optics.org/site/v1/health.json" target="_blank" rel="noopener">
+            <code>assets.os-optics.org</code>
+          </a>
+        </div>
+      </div>
+
+      <div class="geo-console-code" aria-label="Quickstart and data endpoints">
+        <pre><code><span class="c-muted"># 1. Install the MIT core engine + toolkit &amp; Agent Skills</span>
+python -m pip install os-optics os-optics-kit
+
+<span class="c-muted"># 2. Query published patent benchmarks directly (JSON)</span>
+curl -s https://os-optics.org/patents/index.json
+
+<span class="c-muted"># 3. Inspect AI navigation directory</span>
+curl -s https://os-optics.org/llms.txt</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Editorial Footer Strip -->
+  <footer class="optics-footer">
+    <div class="optics-footer-brand">
+      <strong>OS Optics</strong> · Bringing general-purpose agents to optical engineering.
+    </div>
+    <nav class="optics-footer-links" aria-label="Ecosystem links">
+      <a href="https://github.com/JunLin615/os-optics" target="_blank" rel="noopener">os-optics</a>
+      <a href="https://github.com/JunLin615/os-optics-kit" target="_blank" rel="noopener">os-optics-kit</a>
+      <a href="https://github.com/JunLin615/os-optics-lens" target="_blank" rel="noopener">os-optics-lens</a>
+      <a href="https://pypi.org/project/os-optics/" target="_blank" rel="noopener">PyPI</a>
+      <a href="https://github.com/JunLin615/os-optics/discussions" target="_blank" rel="noopener">Discussions</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+  </footer>
+</div>

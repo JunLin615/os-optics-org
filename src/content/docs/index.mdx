@@ -3,55 +3,12 @@ title: OS Optics — Python Optical Design & Patent Benchmarks
 description: MIT-licensed Python optical design engine for multi-element imaging lenses and 3D quantum optical benches, with verifiable patent benchmarks and AI-ready datasets.
 template: splash
 section: home
+ogImage: https://assets.os-optics.org/site/v1/hero-dual-light.webp
 hero:
-  tagline: Bringing general-purpose agents to optical engineering. Pure-Python ray tracing, verifiable lens patent reproductions, and machine-readable optical datasets.
-  actions:
-    - text: Get Started
-      link: /docs/
-      icon: right-arrow
-    - text: Browse Patent Benchmarks
-      link: /patents/
-      variant: secondary
-    - text: GitHub Repository
-      link: https://github.com/JunLin615/os-optics
-      variant: minimal
-      icon: external
+  title: Optical Engineering, Written in Python. Verified by Physics.
+  tagline: Bringing general-purpose agents to optical engineering.
 ---
 
-import { Card, CardGrid } from "@astrojs/starlight/components";
+import HomeShowcase from "../../components/HomeShowcase.astro";
 
-## Quick Install
-
-```bash
-python -m pip install os-optics
-# With plotting, reporting, benchmark cases, and Agent Skills:
-python -m pip install os-optics os-optics-kit
-```
-
-## Explore OS Optics
-
-<CardGrid>
-  <Card title="Official Documentation" icon="open-book">
-    Installation, Python API guides, honest comparisons against Zemax, CODE V, Optiland, and RayOptics, and workflows for DeepSeek Harness, Claude Code, Codex, and Cursor.
-    [Read Documentation →](/docs/)
-  </Card>
-  <Card title="Verifiable Patent Benchmarks" icon="document">
-    Open optical lens prescriptions reproduced from public patents with diffraction MTF, spot diagrams, distortion curves, Python scripts, and raw JSON/CSV datasets on Cloudflare R2.
-    [Explore Patents →](/patents/)
-  </Card>
-  <Card title="Engineering Guides" icon="list-format">
-    Cross-lens architectural comparisons, aberration diagnostics, glass-map analyses, and multi-configuration zoom design references built from real simulation telemetry.
-    [View Guides →](/guides/)
-  </Card>
-  <Card title="Design Challenges" icon="rocket">
-    End-to-end engineering deep dives showing autonomous agents tackling full-frame wide-angle tolerances, commercial lens benchmarks, IODC classics, and 160+ element 3D quantum benches.
-    [See Challenges →](/challenges/)
-  </Card>
-</CardGrid>
-
-## Machine-Readable Entry Points
-
-- **LLM Directory**: [`/llms.txt`](/llms.txt)
-- **Published Patent Catalog**: [`/patents/index.json`](/patents/index.json)
-- **Raw Dataset & Plot CDN**: `https://assets.os-optics.org/`
-- **Open-Source Repositories**: [`os-optics`](https://github.com/JunLin615/os-optics) · [`os-optics-kit`](https://github.com/JunLin615/os-optics-kit) · [`os-optics-lens`](https://github.com/JunLin615/os-optics-lens)
+<HomeShowcase />
