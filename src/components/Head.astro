@@ -9,6 +9,20 @@ const canonicalUrl = new URL(pathname, siteOrigin).toString();
 
 const data = entry?.data ?? {};
 const title = data.title ?? "OS Optics";
+const hasBrandInTitle = /\bos[\s-]?optics\b/i.test(title);
+const normalizedHead = head.map((item) => {
+  if (item.tag === "title" && hasBrandInTitle) {
+    return { ...item, content: title };
+  }
+  if (
+    item.tag === "meta" &&
+    item.attrs?.property === "og:title" &&
+    hasBrandInTitle
+  ) {
+    return { ...item, attrs: { ...item.attrs, content: title } };
+  }
+  return item;
+});
 const description =
   data.description ??
   "MIT-licensed Python optical design engine, verifiable patent lens benchmarks, and AI-agent optical engineering workflows.";
@@ -172,7 +186,7 @@ const jsonLd = JSON.stringify({
 });
 ---
 
-{head.map(({ tag: Tag, attrs, content }) => (
+{normalizedHead.map(({ tag: Tag, attrs, content }) => (
   <Tag {...attrs} set:html={content} />
 ))}
 {ogImage && <meta property="og:image" content={ogImage} />}

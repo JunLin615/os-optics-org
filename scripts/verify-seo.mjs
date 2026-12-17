@@ -54,6 +54,11 @@ for (const file of htmlFiles) {
   const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
   if (!titleMatch || !titleMatch[1].trim()) {
     errors.push(`[${rel}] Missing or empty <title>`);
+  } else {
+    const t = titleMatch[1].trim();
+    if (/\bos[\s-]?optics\b.*\|\s*os[\s-]?optics/i.test(t)) {
+      errors.push(`[${rel}] Duplicate brand suffix in <title>: "${t}"`);
+    }
   }
 
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);

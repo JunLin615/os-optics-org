@@ -1,0 +1,228 @@
+---
+import LastUpdated from "virtual:starlight/components/LastUpdated";
+import Pagination from "virtual:starlight/components/Pagination";
+
+const { entry, id } = Astro.locals.starlightRoute;
+const data = entry?.data ?? {};
+const isHome = id === "" || id === "index" || data.section === "home";
+const patent = data.patent;
+---
+
+<footer class="sl-flex optics-page-footer">
+  {!isHome && (
+    <aside class="optics-cta-card not-content" aria-label="OS Optics resources and reproduction links">
+      <div class="cta-top">
+        <div class="cta-heading">
+          <div class="cta-kicker">REPRODUCE &amp; EXPLORE</div>
+          <h3>Run This Workflow in OS Optics</h3>
+          <p>
+            Install the MIT-licensed Python engine locally to reproduce optical prescriptions,
+            trace rays, and verify metrics directly from source.
+          </p>
+        </div>
+
+        <div class="cta-install">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code>python -m pip install os-optics</code>
+          <button
+            type="button"
+            class="cta-copy"
+            aria-label="Copy pip install command"
+            onclick="navigator.clipboard?.writeText('python -m pip install os-optics').then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1600);})"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      {patent && (
+        <div class="cta-dynamic">
+          <span class="cta-row-label">Benchmark Sources</span>
+          <div class="cta-links">
+            {patent.patentUrl && (
+              <a href={patent.patentUrl} target="_blank" rel="noopener">
+                Original Patent ({patent.publicationId}) ↗
+              </a>
+            )}
+            {patent.githubRecordUrl && (
+              <a href={patent.githubRecordUrl} target="_blank" rel="noopener">
+                Prescription Source (os-optics-lens) ↗
+              </a>
+            )}
+            {patent.r2BundleUrl && (
+              <a href={patent.r2BundleUrl} target="_blank" rel="noopener">
+                Raw Bundle (JSON) ↗
+              </a>
+            )}
+            {patent.r2PrescriptionCsvUrl && (
+              <a href={patent.r2PrescriptionCsvUrl} target="_blank" rel="noopener">
+                Prescription (CSV) ↗
+              </a>
+            )}
+            {patent.r2MtfCsvUrl && (
+              <a href={patent.r2MtfCsvUrl} target="_blank" rel="noopener">
+                Diffraction MTF (CSV) ↗
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      <div class="cta-official">
+        <span class="cta-row-label">Official Links</span>
+        <div class="cta-links">
+          <a href="https://github.com/JunLin615/os-optics" target="_blank" rel="noopener">
+            GitHub (os-optics) ↗
+          </a>
+          <a href="https://github.com/JunLin615/os-optics/discussions" target="_blank" rel="noopener">
+            GitHub Discussions ↗
+          </a>
+          <a href="https://pypi.org/project/os-optics/" target="_blank" rel="noopener">
+            PyPI Package ↗
+          </a>
+          <a href="https://opensci-optics.com/" target="_blank" rel="noopener">
+            OpenSci Portal ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  )}
+
+  <div class="meta sl-flex">
+    <LastUpdated />
+  </div>
+  <Pagination />
+</footer>
+
+<style>
+  @layer starlight.core {
+    .optics-page-footer {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .optics-cta-card {
+      margin-top: 2.5rem;
+      padding: 1.4rem 1.5rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--optics-border, var(--sl-color-gray-5));
+      background: var(--optics-surface-muted, var(--sl-color-bg-nav));
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .cta-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem 1.5rem;
+    }
+
+    .cta-heading {
+      max-width: 46ch;
+    }
+
+    .cta-kicker {
+      font-family: var(--sl-font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--optics-accent, var(--sl-color-text-accent));
+    }
+
+    .cta-heading h3 {
+      margin: 0.25rem 0 0.35rem;
+      font-size: 1.08rem;
+      color: var(--optics-ink, var(--sl-color-white));
+    }
+
+    .cta-heading p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--optics-ink-soft, var(--sl-color-gray-2));
+    }
+
+    .cta-install {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.6rem 0.45rem 0.8rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--optics-border, var(--sl-color-gray-5));
+      background: var(--optics-surface, var(--sl-color-bg));
+      font-family: var(--sl-font-mono);
+      font-size: 0.82rem;
+      color: var(--optics-ink, var(--sl-color-white));
+    }
+
+    .cta-install .prompt {
+      color: var(--optics-accent, var(--sl-color-text-accent));
+      font-weight: 700;
+    }
+
+    .cta-copy {
+      border: 1px solid var(--optics-border, var(--sl-color-gray-5));
+      background: var(--optics-surface-muted, var(--sl-color-bg-nav));
+      color: var(--optics-ink-soft, var(--sl-color-gray-2));
+      border-radius: 0.35rem;
+      padding: 0.18rem 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cta-copy:hover {
+      color: var(--optics-ink, var(--sl-color-white));
+      border-color: var(--optics-accent, var(--sl-color-text-accent));
+    }
+
+    .cta-dynamic,
+    .cta-official {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--optics-border, var(--sl-color-gray-5));
+    }
+
+    .cta-row-label {
+      font-family: var(--sl-font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--optics-ink-soft, var(--sl-color-gray-3));
+      min-width: 9.5rem;
+    }
+
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+    }
+
+    .cta-links a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--optics-accent, var(--sl-color-text-accent));
+      text-decoration: none;
+    }
+
+    .cta-links a:hover {
+      text-decoration: underline;
+    }
+
+    .meta {
+      gap: 0.75rem 3rem;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      font-size: var(--sl-text-sm);
+      color: var(--sl-color-gray-3);
+    }
+  }
+</style>
