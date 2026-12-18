@@ -11,8 +11,8 @@ This repository holds the pure-static English documentation and verifiable optic
    - Strictly zero CJK characters anywhere in site content.
    - Never mention `[protected]`, a web-based designer (permanently discontinued with no plans to revive), personal emails, WeChat QR codes, or aggressive competitor bashing.
    - Never enable `editLink` pointing to `JunLin615/os-optics-org`; concentrate outbound GitHub links on `os-optics`, `os-optics-kit`, and `os-optics-lens`.
-   - Standard install command: `python -m pip install os-optics` (or `python -m pip install os-optics os-optics-kit`).
-   - When listing AI coding agents, always list **DeepSeek Harness** first.
+   - Standard install command: `python -m pip install os-optics`.
+   - Keep AI coding agent & model mentions balanced by global developer familiarity (e.g., Claude Code, Cursor, OpenAI Codex, DeepSeek Harness, Gemini CLI, ChatGPT, MiniMax).
 3. **One Patent Family = One Canonical Page**:
    - Never create thin near-duplicate pages for sibling embodiments (`ex01`, `ex02`, `ex03`) of the same patent family.
    - Consolidate sibling embodiments into native `<details>` tables on the canonical patent page and link each embodiment's independent R2 dataset.
