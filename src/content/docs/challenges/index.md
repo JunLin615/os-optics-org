@@ -1,17 +1,18 @@
 ---
-title: Optical Design Challenges & Case Studies
-description: End-to-end engineering case studies of OS Optics and AI agents solving full-frame wide-angle lenses, commercial benchmarks, IODC problems, and 3D quantum benches.
+title: Optical Design Challenges and Engineering Case Studies in OS Optics
+description: Worked optical engineering case studies demonstrating OS Optics on 512-seed tolerance-optimized portrait lenses and 14-element full-frame wide-angle designs.
 section: challenges
+publishedAt: 2026-12-19
 sidebar:
-  label: Challenges Overview
+  label: Overview
   order: 1
 ---
 
-Every case study in this section documents a complete optical design or verification workflow—including constraints, architecture trade-offs, full performance metrics, and reproducible Python code in `os-optics`.
+Every case study in this section walks through a complete optical engineering problem executed in **OS Optics** (`os-optics`)—including architectural trade-offs, commercial glass selection, polychromatic diffraction MTF, and Monte Carlo manufacturing tolerance verification.
 
-Featured engineering case studies:
+## Featured Case Studies
 
-1. **85mm Full-Frame All-Spherical Portrait Benchmark** — Commercial glass-catalog optimization compared directly against digitized Canon RF 85mm f/2 diffraction MTF curves.
-2. **18mm f/2 Full-Frame Ultra-Wide Design & Tolerance Closure** — 14-element, 12-group competition-grade lens with 128-run Monte Carlo MTF tolerance verification and mechanical barrel envelope checks.
-3. **160+ Element 3D Rubidium-87 Cold-Atom Quantum Platform** — 1.96 m free-space optical bench combining MOT beams, 4×4 optical tweezer arrays, Rydberg excitation, fluorescence collection, and 3D mirror pointing tolerance analysis.
-4. **International Optical Design Conference (IODC) Classic Benchmarks** — Open-source Python reconstructions and modern agent-driven explorations of classic international lens design problems.
+1. **[85 mm All-Spherical Portrait Lens: 512-Seed Tolerance Optimization in OS Optics](/challenges/85mm-all-spherical-portrait-benchmark/)**  
+   Parallel exploration of Modified Double-Gauss, Ernostar, and Sonnar architectures using real catalog glasses with zero aspheric surfaces, verified across 512 unseen holdout tolerance seeds and benchmarked against digitized Canon RF 85mm f/2 diffraction MTF curves.
+2. **[18 mm f/2 Full-Frame Ultra-Wide Lens and 128-Trial Tolerance Closure in OS Optics](/challenges/18mm-f2-full-frame-wide-angle-tolerance/)**  
+   A 14-element, 12-group full-frame retrofocus wide-angle lens covering a 49.6° half-field of view, verified through 128-trial Monte Carlo MTF tolerancing at 40 lp/mm and optomechanical barrel envelope checks.

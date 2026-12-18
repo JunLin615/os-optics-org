@@ -1,8 +1,8 @@
 ---
 const metrics = [
   { value: "MIT", label: "Permissive Open Core", detail: "Zero GUI seat locks" },
-  { value: "2,500+", label: "Lens Library Records", detail: "Patents & classic optical studies" },
-  { value: "160+", label: "3D Quantum Bench Entities", detail: "Free-space, MOT, tweezers, cavities" },
+  { value: "2,805", label: "Lens Library Prescriptions", detail: "Patents & classic optical studies" },
+  { value: "186", label: "3D Quantum Bench Entities", detail: "Free-space, MOT, tweezers, cavities" },
   { value: "100%", label: "Reproducible in Python", detail: "Open JSON & CSV optical datasets" },
 ];
 
@@ -15,7 +15,7 @@ const pillars = [
   {
     num: "02",
     title: "Stateless & Agent-Native",
-    body: "Pure Python with no desktop GUI locks or opaque binary sessions. Launch dozens of parallel workers or autonomous agent loops natively with DeepSeek Harness, Claude Code, Codex, Cursor, WorkBuddy, and ChatGPT.",
+    body: "Pure Python with no desktop GUI locks or opaque binary sessions. Launch dozens of parallel workers or autonomous agent loops natively with Claude Code, Cursor, OpenAI Codex, DeepSeek Harness, Gemini CLI, and ChatGPT.",
   },
   {
     num: "03",
@@ -38,7 +38,7 @@ const plates = [
     specs: ["85 mm", "All-Spherical", "10 & 30 lp/mm MTF", "Commercial Glass"],
     img: "https://assets.os-optics.org/site/v1/case-85mm-canon-mtf.webp",
     alt: "Polychromatic diffraction MTF at 10 and 30 lp/mm comparing an OS Optics 85 mm all-spherical portrait lens candidate against digitized Canon RF 85mm f/2 measurements across image height.",
-    href: "/challenges/",
+    href: "/challenges/85mm-all-spherical-portrait-benchmark/",
   },
   {
     code: "PLATE 02 · ULTRA-WIDE TOLERANCE CLOSURE",
@@ -48,17 +48,17 @@ const plates = [
     specs: ["18 mm f/2", "14 Elements / 12 Groups", "49.6° Half-FOV", "128 MC Trials"],
     img: "https://assets.os-optics.org/site/v1/case-18mm-layout.webp",
     alt: "2D meridional optical cross-section of a 14-element 12-group 18 mm f/2 full-frame wide-angle lens tracing rays from 0 degrees to 49.6 degrees half-field.",
-    href: "/challenges/",
+    href: "/challenges/18mm-f2-full-frame-wide-angle-tolerance/",
   },
   {
     code: "PLATE 03 · 3D QUANTUM OPTICAL BENCH",
     title: "1.96 m Rubidium-87 Cold-Atom Platform",
     summary:
       "Non-sequential 3D assembly integrating MOT beams, 4×4 optical tweezer arrays, Rydberg excitation, fluorescence collection, and 3D pointing tolerances.",
-    specs: ["160+ Entities", "1.96 m Bench", "4×4 Tweezers", "3D Tolerances"],
+    specs: ["186 Entities", "1.96 m Bench", "4×4 Tweezers", "3D Tolerances"],
     img: "https://assets.os-optics.org/site/v1/case-rb87-platform.webp",
-    alt: "Global 3D view of a 1.96-meter Rubidium-87 cold-atom free-space optical bench containing over 160 mirrors, lenses, beamsplitters, and multi-wavelength beam paths.",
-    href: "/challenges/",
+    alt: "Global 3D view of a 1.96-meter Rubidium-87 cold-atom free-space optical bench containing 186 mirrors, lenses, beamsplitters, and multi-wavelength beam paths.",
+    href: "/docs/",
   },
   {
     code: "PLATE 04 · MONTE CARLO TOLERANCE CLOSURE",
@@ -68,7 +68,7 @@ const plates = [
     specs: ["40 lp/mm MTF", "128 MC Trials", "[0.6, 1.0] Target", "As-Built Yield"],
     img: "https://assets.os-optics.org/site/v1/case-18mm-tolerance.webp",
     alt: "Monte Carlo tolerance histogram of 128 trials showing lowest optical MTF at 40 lp/mm across tested fields and orientations against the 0.6 to 1.0 target specification band.",
-    href: "/guides/",
+    href: "/challenges/18mm-f2-full-frame-wide-angle-tolerance/",
   },
 ];
 
@@ -76,7 +76,7 @@ const modules = [
   {
     path: "/docs/",
     title: "Official Documentation",
-    desc: "Installation, Python API quickstart, Agent/MCP playbooks, and objective comparisons against Zemax, CODE V, Optiland, and RayOptics.",
+    desc: "Installation, Python API quickstart, AI coding agent playbooks, and objective comparisons against Zemax, CODE V, Optiland, and RayOptics.",
   },
   {
     path: "/patents/",
@@ -84,19 +84,14 @@ const modules = [
     desc: "Verifiable reconstructions of published lens patents with 2D layouts, diffraction MTF tables, full prescriptions, and raw JSON/CSV datasets.",
   },
   {
-    path: "/guides/",
-    title: "Engineering Guides",
-    desc: "Cross-lens architectural studies, glass-map analyses, aberration diagnostics, and multi-configuration zoom design references.",
-  },
-  {
     path: "/challenges/",
     title: "Design Challenges",
-    desc: "Deep engineering write-ups covering commercial lens benchmarks, competition-grade wide-angle designs, IODC classics, and quantum benches.",
+    desc: "Deep engineering write-ups covering 512-seed tolerance portrait benchmarks, 14-element full-frame ultra-wide designs, and optomechanical verification.",
   },
   {
     path: "/releases/",
     title: "Release Notes",
-    desc: "Changelogs, solver milestones, and reproducible verification updates across os-optics, os-optics-kit, and os-optics-lens.",
+    desc: "Official PyPI releases, prescription export milestones, and solver changelogs for os-optics (latest v0.17.0).",
   },
 ];
 ---

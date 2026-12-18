@@ -1,5 +1,4 @@
-# STAGING MODE:
-# Indexing is intentionally blocked while Phase 0 content is being assembled.
-# Flip to "Allow: /" + "Sitemap: https://os-optics.org/sitemap-index.xml" when Phase 0 launches.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://os-optics.org/sitemap-index.xml

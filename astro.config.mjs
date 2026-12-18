@@ -46,10 +46,6 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "patents" } }],
         },
         {
-          label: "Engineering Guides",
-          items: [{ autogenerate: { directory: "guides" } }],
-        },
-        {
           label: "Design Challenges",
           items: [{ autogenerate: { directory: "challenges" } }],
         },

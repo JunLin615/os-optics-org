@@ -452,11 +452,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Five-Module Atlas */
+/* Four-Module Atlas */
 .atlas-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .atlas-card {

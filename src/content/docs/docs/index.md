@@ -1,40 +1,31 @@
 ---
-title: OS Optics Documentation & Quickstart
-description: Install OS Optics in Python, run sequential lens and 3D free-space optical simulations, and connect AI coding agents such as DeepSeek Harness and Claude Code.
+title: OS Optics Documentation and Architecture Overview
+description: MIT-licensed Python optical design engine (v0.17.0) unifying multi-element imaging lenses, 3D free-space quantum benches, and parallel AI agent workflows.
 section: docs
+publishedAt: 2026-12-19
 sidebar:
-  label: Overview & Quickstart
+  label: Overview
   order: 1
 ---
 
-**OS Optics** (`os-optics`) is an MIT-licensed, pure-Python optical design and physical simulation engine built to unify two traditionally separate domains in one stateless runtime:
+**OS Optics** (`os-optics`, current PyPI release **0.17.0**, MIT license) is a pure-Python, local-first optical design and physical simulation engine. It brings sequential imaging lens design and non-sequential 3D free-space optical benches into a single stateless runtime with no desktop GUI seat locks.
 
-1. **Multi-element imaging lens design** — spherical, aspheric, and freeform prescriptions, commercial glass catalogs, diffraction MTF, PSF, ray fans, distortion, relative illumination, and Monte Carlo tolerance analysis.
-2. **3D free-space and quantum optical benches** — non-sequential ray tracing, Gaussian beam propagation, polarization, interference, ghost analysis, and cavities scaling to 160+ optical entities.
+## Core Capabilities at a Glance
 
-## Installation
+- **Unified optical physics**: Sequential and non-sequential 3D ray tracing across planes, spheres, conics, even aspheres, cylinders, axicons, Zernike and XY-polynomial freeforms, GRIN rods, prisms, wedges, lens arrays, and spatial light modulators (LCOS phase modulators and DMDs).
+- **Real offline catalogs**: Synced once locally from the public distribution—**1,244 optical material models** (Sellmeier, Herzberger, infrared bands, spectral bulk loss, thermo-optic dn/dT), **3,273 selectable optical components**, and **707 coatings**.
+- **Imaging and wave metrics**: Polychromatic diffraction and geometric PSF/MTF, encircled energy, spot diagrams, ray aberration fans, field curvature, distortion, relative illumination, astigmatic Gaussian q-parameter beams, Jones/Stokes polarization, two-beam interference, 4-bounce interface ghosts, and linear cavities.
+- **Commercial format interoperability**: Import `.zmx`, `.seq`, and `.len` prescriptions and export coaxial designs back to Zemax `.zmx`, CODE V `.seq`, CSV, or JSON with explicit per-feature `EXACT` / `DEGRADED` / `REFUSED` read-back reports.
+- **Stateless parallelism for engineers and AI agents**: Minimal dependencies (`numpy`, `scipy`, `pydantic`, `shapely`), in-memory `EvaluationSession` and `ParametricSession` caching, canonical JSON schemas, and SHA-256 run hashes.
 
-Install the core MIT engine from PyPI:
+## Install from PyPI
 
 ```bash
 python -m pip install os-optics
 ```
 
-To include high-level plotting, reporting utilities, reference scripts, and AI Agent Skills:
+## Documentation Map
 
-```bash
-python -m pip install os-optics os-optics-kit
-```
-
-## Designed for Parallelism & AI Agents
-
-Because `os-optics` is pure Python, stateless, and free of commercial GUI seat locks, engineering teams and autonomous agents can spawn dozens of concurrent workers to explore optical topologies, glass substitutions, and tolerance budgets.
-
-OS Optics provides native workflows and Agent Skills for **DeepSeek Harness**, Claude Code, Codex, Cursor, WorkBuddy, and ChatGPT.
-
-## Ecosystem Repositories
-
-- **Core Engine**: [`JunLin615/os-optics`](https://github.com/JunLin615/os-optics)
-- **Toolkit, Examples & Agent Skills**: [`JunLin615/os-optics-kit`](https://github.com/JunLin615/os-optics-kit)
-- **Open Lens Prescription Library**: [`JunLin615/os-optics-lens`](https://github.com/JunLin615/os-optics-lens)
-- **Community Discussions**: [`GitHub Discussions`](https://github.com/JunLin615/os-optics/discussions)
+- **[Quickstart & Python Workflow](/docs/quickstart/)** — Sync the offline catalog, run your first 3D optical project, evaluate prescriptions in Python, and export `.zmx` / `.seq` files.
+- **[AI Coding Agents & Parallel Workflows](/docs/ai-agents/)** — Connect Claude Code, Cursor, OpenAI Codex, DeepSeek Harness, Gemini CLI, or ChatGPT to run parallel optical exploration loops.
+- **[OS Optics vs. Zemax, CODE V, Optiland, and RayOptics](/docs/comparison/)** — An objective engineering comparison covering physics scope, licensing, parallelism, and format interop.
