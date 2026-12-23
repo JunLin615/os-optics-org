@@ -48,6 +48,10 @@ as an Astro or Starlight upgrade, may exceed them. Record the reason and the act
 - Never make deployment credentials available to a job that builds a pull request, and do not use
   `pull_request_target`. A step-level `if:` cannot read `secrets`, and GitHub rejects the whole workflow file if one
   does. Set a step output first, as the `deploy` job does.
+- The `if:` on `deploy` is not a security boundary. A pull request runs the workflow file from its own branch, and a
+  branch of this repository (not a fork) can read repository secrets, so push access to this repository is access to
+  the deployment credential. Keeping the Cloudflare secrets in a GitHub environment that only `main` may use
+  would close this gap; that is a repository setting for the owner.
 
 ### Measuring and reviewing
 
