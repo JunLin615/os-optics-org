@@ -27,3 +27,7 @@ The static build automatically emits:
 - `dist/llms.txt`
 - `dist/patents/index.json`
 - Per-page JSON-LD (`Organization`, `SoftwareApplication`, `TechArticle`, `Dataset`, `SoftwareSourceCode`, `BreadcrumbList`)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the automated checks, their budget and how the site is deployed.
