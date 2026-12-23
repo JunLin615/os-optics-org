@@ -22,5 +22,6 @@ This repository holds the pure-static English documentation and verifiable optic
 5. **Mandatory Verification Before Commit**:
    - Run `npm run build && npm run verify:seo` before committing.
    - Always sign commits with DCO (`git commit -s`).
+   - What CI runs, its budget and when a merge deploys the site: [CI policy and budget](CONTRIBUTING.md#ci-policy-and-budget).
 6. **Drip-Feed Publishing Policy**:
    - Do not bulk-merge hundreds of `/patents/` pages at once. Follow the phased velocity schedule tracked in the English Content Factory baseline.
