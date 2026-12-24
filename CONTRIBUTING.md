@@ -3,6 +3,8 @@
 [AGENTS.md](AGENTS.md) holds the content and brand rules. [README.md](README.md) shows how to run the site locally.
 This page covers the automated checks and the deployment.
 
+Owner-authorized Developers can [manage issues within their assignment](AGENTS.md#github-issues) without further approval.
+
 ## CI policy and budget
 
 One workflow, `.github/workflows/deploy.yml`, builds, verifies and deploys the site.
