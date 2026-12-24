@@ -25,3 +25,15 @@ This repository holds the pure-static English documentation and verifiable optic
    - What CI runs, its budget and when a merge deploys the site: [CI policy and budget](CONTRIBUTING.md#ci-policy-and-budget).
 6. **Drip-Feed Publishing Policy**:
    - Do not bulk-merge hundreds of `/patents/` pages at once. Follow the phased velocity schedule tracked in the English Content Factory baseline.
+
+## GitHub issues
+
+Owner-authorized Developers may create, update, comment on, close and reopen GitHub issues
+within their assignment without further approval. Never delete issues.
+
+- For a full fix, prefer `Closes #123` in the PR description so the issue closes on merge
+  into `main`. Developers may also close resolved issues directly, including earlier fixes.
+- For partial work, use `Refs #123`, record what remains and keep the issue open.
+  Reopen an issue if the problem persists or returns.
+- Close duplicates with a link to the issue that tracks the work. Briefly explain why
+  an obsolete issue no longer applies.
