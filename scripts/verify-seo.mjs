@@ -61,8 +61,10 @@ for (const file of htmlFiles) {
     }
   }
 
+  const isZhPage = /<meta\s+name="os-optics:lang"\s+content="zh-Hans"/i.test(html);
   const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
-  if (!descMatch || descMatch[1].trim().length < 40) {
+  const minDescLen = isZhPage ? 25 : 40;
+  if (!descMatch || descMatch[1].trim().length < minDescLen) {
     errors.push(`[${rel}] Missing or too-short meta description`);
   }
 
@@ -87,11 +89,20 @@ for (const file of htmlFiles) {
   }
 
   // Strip scripts/styles and check visible HTML text for accidental CJK characters
+  const htmlWithoutTaggedZh = isZhPage
+    ? html
+    : html
+        .replace(/<blockquote\b[^>]*lang="zh-Hans"[^>]*>[\s\S]*?<\/blockquote>/gi, "")
+        .replace(/<(?:a|span)\b[^>]*lang="zh-Hans"[^>]*>[\s\S]*?<\/(?:a|span)>/gi, "");
   const stripped = html
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<[^>]+>/g, " ");
-  if (CJK_RE.test(stripped)) {
+  const strippedForCjk = htmlWithoutTaggedZh
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<[^>]+>/g, " ");
+  if (!isZhPage && CJK_RE.test(strippedForCjk)) {
     errors.push(`[${rel}] Found CJK characters in English-only site`);
   }
 

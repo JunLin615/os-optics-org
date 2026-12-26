@@ -35,6 +35,15 @@ export const collections = {
         section: z
           .enum(["home", "docs", "patents", "guides", "challenges", "releases"])
           .optional(),
+        pageLang: z.enum(["en", "zh-Hans"]).default("en"),
+        alternates: z
+          .array(
+            z.object({
+              lang: z.string(),
+              href: z.string().url(),
+            })
+          )
+          .optional(),
         publishedAt: z.coerce.date().optional(),
         updatedAt: z.coerce.date().optional(),
         ogImage: z.string().url().optional(),

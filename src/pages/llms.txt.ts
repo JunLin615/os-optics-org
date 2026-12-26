@@ -15,7 +15,12 @@ export const GET: APIRoute = async () => {
   const sorted = [...docs].sort((a, b) => a.id.localeCompare(b.id));
 
   const byPrefix = (prefix: string) =>
-    sorted.filter((entry) => entry.id.startsWith(`${prefix}/`) && entry.id !== `${prefix}`);
+    sorted.filter(
+      (entry) =>
+        entry.id.startsWith(`${prefix}/`) &&
+        entry.id !== `${prefix}` &&
+        entry.data.pageLang !== "zh-Hans"
+    );
 
   const formatList = (entries: typeof sorted) =>
     entries

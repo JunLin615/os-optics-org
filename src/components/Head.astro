@@ -8,6 +8,8 @@ const pathname = Astro.url.pathname.endsWith("/")
 const canonicalUrl = new URL(pathname, siteOrigin).toString();
 
 const data = entry?.data ?? {};
+const pageLang = data.pageLang ?? "en";
+const alternates = data.alternates ?? [];
 const title = data.title ?? "OS Optics";
 const hasBrandInTitle = /\bos[\s-]?optics\b/i.test(title);
 const normalizedHead = head.map((item) => {
@@ -108,7 +110,7 @@ if (isHome) {
     headline: title,
     description,
     url: canonicalUrl,
-    inLanguage: "en",
+    inLanguage: pageLang,
     author: { "@id": `${siteOrigin}/#organization`, "@type": "Organization", name: "OS Optics" },
     publisher: { "@id": `${siteOrigin}/#organization`, "@type": "Organization", name: "OS Optics" },
   };
@@ -188,6 +190,10 @@ const jsonLd = JSON.stringify({
 
 {normalizedHead.map(({ tag: Tag, attrs, content }) => (
   <Tag {...attrs} set:html={content} />
+))}
+<meta name="os-optics:lang" content={pageLang} />
+{alternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.lang} href={alt.href} />
 ))}
 {ogImage && <meta property="og:image" content={ogImage} />}
 {ogImage && <meta name="twitter:image" content={ogImage} />}
