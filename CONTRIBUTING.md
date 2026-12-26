@@ -3,7 +3,9 @@
 [AGENTS.md](AGENTS.md) holds the content and brand rules. [README.md](README.md) shows how to run the site locally.
 This page covers the automated checks and the deployment.
 
-Owner-authorized Developers can [manage issues within their assignment](AGENTS.md#github-issues) without further approval.
+Owner-authorized Developers can [decide architecture and technical versions](AGENTS.md#developer-authority)
+and [manage issues within their assignment](AGENTS.md#github-issues) without further approval.
+Release numbering and publication require separate authorization.
 
 ## CI policy and budget
 
@@ -69,6 +71,5 @@ as an Astro or Starlight upgrade, may exceed them. Record the reason and the act
 
 ### Local checks
 
-Run `npm run build && npm run verify:seo` once before committing, as AGENTS.md requires. There is no need to repeat it
-by hand on a tree that already has a green CI run. A local pass does not replace the hosted check. Do not wait for the
-`deploy` job on a pull request, where it is always skipped.
+For site changes, consider `npm run build && npm run verify:seo`. Developers choose local checks and reviews.
+Advisory CI does not block development. Production deployment still requires authorization and a successful build.
