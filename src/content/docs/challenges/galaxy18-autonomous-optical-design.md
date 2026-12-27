@@ -453,8 +453,21 @@ This report analyzes one complete Galaxy18 run conducted on December 24, 2026 us
 
 Supporting session logs and auxiliary figures: [sessions.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/sessions.csv), [turns.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/turns.csv), [message_origins.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/message_origins.csv), [steps.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/steps.csv), [shell_activity.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/shell_activity.csv), [context.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/context.csv), [tool-roles.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/tool-roles.csv), [work-by-quarter-hour.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/work-by-quarter-hour.csv), [video_frames.csv](https://assets.os-optics.org/reports/galaxy18-v3.2/records/video_frames.csv), [activity.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/activity.png), [decisions.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/decisions.png), [context.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/context.png), and raw workbench frames [GP01](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP01.png), [GP03](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP03.png), [GP05](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP05.png), [GP07](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP07.png), [GP10](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP10.png), and [GP12](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP12.png).
 
-### E. Offline Reproducibility and Individual Panels
+### E. Offline Reproducibility, Download Bundles, and Individual Panels
 
-The Python standard-library reproduction script [derive.py](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/derive.py) regenerates all derived CSV tables directly from `records/` with Python 3.9+ and zero external dependencies or optical software installed (`python analysis/derive.py`).
+Two single-file archives package all open data and raw execution traces (with SHA-256 checksums included; local Windows username and loopback proxy port strings scrubbed from raw session logs):
+
+- **Open Data & Reproducibility Bundle** ([galaxy18-repro-v3.2.zip](https://assets.os-optics.org/reports/galaxy18-v3.2/downloads/galaxy18-repro-v3.2.zip), 0.38 MB): all 37 `records/`, all 20 `analysis/` tables + `derive.py`, plus the 7 runnable `os-optics` lens project JSON files (`Galaxy18-final.json`, reference `FINAL-base_16x24.json`, Node 51/107/108 revisions, and scaled `D1.json`/`D2.json`).
+- **Full 9-Session Raw Trace Archive** ([galaxy18-full-sessions-v1.0.zip](https://assets.os-optics.org/reports/galaxy18-v3.2/downloads/galaxy18-full-sessions-v1.0.zip), 7.12 MB): complete JSONL transcripts for all 9 FAREMA sessions (`G00`–`G08`, 6,692 events, original Chinese prompts/reasoning), 35 structured CSV audit tables (including full surface prescriptions across revisions), per-session token stats, and 5 inline image attachments.
+
+Reproduce all derived report tables offline using Python 3.9+ standard library only (zero external packages or optical software required):
+
+```bash
+curl -LO https://assets.os-optics.org/reports/galaxy18-v3.2/downloads/galaxy18-repro-v3.2.zip
+unzip galaxy18-repro-v3.2.zip -d galaxy18-repro
+cd galaxy18-repro && python analysis/derive.py
+```
+
+Direct script link: [derive.py](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/derive.py).
 
 Individual reference panels: [section.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/section.png), [performance.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/performance.png), [teamwork.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/teamwork.png), [beam-position.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/beam-position.png), [apertures.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/apertures.png), [ray-exchange.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/ray-exchange.png), and [revisit.png](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/revisit.png).

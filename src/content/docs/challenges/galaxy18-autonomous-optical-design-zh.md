@@ -451,9 +451,14 @@ OS Optics Agent 使用通用模型 DeepSeek V4.1 Flash，在一次自然语言�
 - [工具调用分工](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/tool-roles.csv)按主设计、核算、调研和评审归类。调研包括 G02 到 G06，网络调用为 web_search 和 web_fetch 之和。[分时工作量](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/work-by-quarter-hour.csv)按主会话每步启动时刻归入 15 分钟区间，末段为 12 分 36 秒。图 2c 的折线记录单次请求输入量，含缓存。五个调研会话完成 270 次网络搜索与页面读取，占全任务 291 次同类调用的 92.8%。两轮评审共调用 210 次工具，其中 180 次为本机命令。
 - 主会话耗时 2:57:36。原速录像时长 2:59:50，包含发出需求前与交付后的画面。[帧索引](https://assets.os-optics.org/reports/galaxy18-v3.2/records/video_frames.csv)给出录像时间码。原始画面包括[初始需求](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP01.png)、[首次五视场检查](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP03.png)、[并行调研](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP05.png)、[首轮送审版本](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP07.png)、[第二轮评审](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP10.png)和[交付工作台](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/GP12.png)（原速录像 02:59:34）。
 
-### E　数据复用与单图
+### E　数据复用、整包下载与单图
 
-[离线统计脚本](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/derive.py)仅使用 Python 标准库。将本报告的完整文件夹解压后，在包含 `analysis` 和 `records` 的目录中运行 `python analysis/derive.py`，即可在 `Galaxy18-derived` 中生成本文的派生数据表。计算直接读取归档结果，无需安装光学引擎。
+为便于离线核验，全部归档数据与 9 会话全量原始日志已整理为两份含 `SHA256SUMS.txt` 校验的整包下载（已清理原始日志中的本机用户名与本地代理端口）：
+
+- **轻量复现与可追迹处方包**（[galaxy18-repro-v3.2.zip](https://assets.os-optics.org/reports/galaxy18-v3.2/downloads/galaxy18-repro-v3.2.zip)，0.38 MB）：含全部 37 份 `records/`、20 份 `analysis/` 及 `derive.py`，并附 7 份可直接加载至 `os-optics` 复算的原始镜头工程（`Galaxy18-final.json`、参考版 `FINAL-base_16x24.json`、节点 51/107/108 及缩放分支 `D1.json`/`D2.json`）。
+- **9 会话全量原始日志档案包**（[galaxy18-full-sessions-v1.0.zip](https://assets.os-optics.org/reports/galaxy18-v3.2/downloads/galaxy18-full-sessions-v1.0.zip)，7.12 MB）：含 `G00`–`G08` 全部 9 个会话的完整原始 `.jsonl` 记录（6,692 条事件）、35 张结构化分析 CSV（含全版本镜面处方表）、各会话 token 统计与 5 张会话图像附件。
+
+[离线统计脚本](https://assets.os-optics.org/reports/galaxy18-v3.2/analysis/derive.py)仅使用 Python 标准库。解压上述复现包后，在包含 `analysis` 和 `records` 的目录中运行 `python analysis/derive.py`，即可在 `Galaxy18-derived` 中生成本文的派生数据表。计算直接读取归档结果，无需安装光学引擎。
 
 - 交付结果与工作过程可分开查阅[原始镜头剖面](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/section.png)、[星点与视场对照](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/performance.png)和[协作时间轴](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/teamwork.png)。
 - 光学分析的分项图包括[光束足迹](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/beam-position.png)、[七档开口](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/apertures.png)、[十条差异光线](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/ray-exchange.png)和[焦距分支的历史步骤](https://assets.os-optics.org/reports/galaxy18-v3.2/figures/revisit.png)。
