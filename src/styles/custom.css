@@ -636,6 +636,49 @@
   font-weight: 600;
 }
 
+/* Restrained academic project-page resource strip */
+.report-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  margin: 0.85rem 0 1.5rem;
+}
+
+.report-links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--optics-border);
+  background: var(--optics-surface-muted);
+  color: var(--optics-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.report-links a:hover {
+  border-color: var(--optics-accent);
+  color: var(--optics-accent);
+  background: var(--optics-surface);
+}
+
+.report-links .rl-meta {
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--optics-ink-soft);
+}
+
+.report-links a:hover .rl-meta {
+  color: var(--optics-accent);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .atlas-grid {

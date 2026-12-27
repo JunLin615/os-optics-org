@@ -18,10 +18,15 @@ sidebar:
   order: 4
 ---
 
-> **Chinese Original**: <a href="/challenges/galaxy18-autonomous-optical-design-zh/" lang="zh-Hans">阅读完整中文原版技术报告（Galaxy18 v3.2）→</a>
-
 **Long-Horizon Autonomous Decision-Making and Sustained Engineering in AI Optical Design: A Case Study with OS Optics Agent**  
 *OS Optics Technical Report · Galaxy18 · December 2026*
+
+<nav class="report-links not-content" aria-label="Report resources">
+  <a href="https://github.com/JunLin615/os-optics" target="_blank" rel="noopener">Code <span class="rl-meta">os-optics</span> ↗</a>
+  <a href="https://github.com/JunLin615/os-optics-agent" target="_blank" rel="noopener">Agent <span class="rl-meta">os-optics-agent</span> ↗</a>
+  <a href="#appendix-open-data-and-methods">Open Data &amp; Repro <span class="rl-meta">derive.py</span> ↓</a>
+  <a href="/challenges/galaxy18-autonomous-optical-design-zh/" lang="zh-Hans">中文原版</a>
+</nav>
 
 ## Abstract
 
