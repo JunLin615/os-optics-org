@@ -8,9 +8,9 @@ patent:
   publicationId: CH346706
   patentUrl: https://patents.google.com/patent/CH346706/en
   collectionId: patent-examples
-  recordId: patent-ch346706-ex01
+  recordId: lens-e83c907e2441
   siblingRecordIds:
-  - lens-designs-ch346706-example01p
+  - lens-fb0f3db451ac
   claimMode: patent_reference
   eflMm: 50.01
   fNumber: 2.0
@@ -24,7 +24,6 @@ patent:
   r2BundleUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-ch346706-ex01/c1/bundle.json
   r2PrescriptionCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-ch346706-ex01/c1/prescription.csv
   r2MtfCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-ch346706-ex01/c1/mtf_freq.csv
-  githubRecordUrl: https://github.com/JunLin615/os-optics-lens/tree/main/collections/patent-examples/patent-ch346706-ex01
 ---
 
 Using Windsurf as the working environment, this Optical Design study reconstructs the published CH346706 four-element camera lens prescription and examines how it balances spherical aberration, coma, and astigmatism. OS Optics (`os-optics`) evaluates the prescription as a 50.01 mm, f/2.0 full-frame lens spanning a 22.5° half-field across four all-spherical elements in two groups. At 587.6 nm on axis, OS Optics reports 0.748 tangential and 0.767 sagittal diffraction MTF at 10 lp/mm, alongside a 15.91 µm axial RMS spot radius against a 1.57 µm Airy disk reference.
@@ -154,13 +153,13 @@ print("run status:", run.status)
 
 ## Related Patent Embodiment
 
-The CH346706 patent family includes a second transcription (`lens-designs-ch346706-example01p`) in the open `os-optics-lens` corpus at 50.04 mm and f/2.0, reporting 0.102 on-axis MTF at 30 lp/mm. Both prescriptions share the same compact four-element geometry and can be inspected side by side via their downloadable datasets below.
+The CH346706 patent family includes a second transcription ([`lens-fb0f3db451ac`](https://github.com/JunLin615/os-optics-lens/tree/main/records/fb/lens-fb0f3db451ac)) in the open `os-optics-lens` corpus at 50.04 mm and f/2.0, reporting 0.102 on-axis MTF at 30 lp/mm. Both prescriptions share the same compact four-element geometry and can be inspected side by side via their downloadable datasets below.
 
 <details>
 <summary>Additional Patent Embodiments (1 related designs in this patent family)</summary>
 
 | Embodiment Record | EFL (mm) | F/# | Half-FOV (deg) | Elements | MTF @ 30 lp/mm | Max Distortion (%) | Raw Data |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `lens-designs-ch346706-example01p` | 50.04 | f/2 | — | 4 | 0.102 | 0 | [JSON](https://assets.os-optics.org/data/lens/lens-designs/lens-designs-ch346706-example01p/c1/bundle.json) · [CSV](https://assets.os-optics.org/data/lens/lens-designs/lens-designs-ch346706-example01p/c1/prescription.csv) |
+| [`lens-fb0f3db451ac`](https://github.com/JunLin615/os-optics-lens/tree/main/records/fb/lens-fb0f3db451ac) | 50.04 | f/2 | — | 4 | 0.102 | 0 | [JSON](https://assets.os-optics.org/data/lens/lens-designs/lens-designs-ch346706-example01p/c1/bundle.json) · [CSV](https://assets.os-optics.org/data/lens/lens-designs/lens-designs-ch346706-example01p/c1/prescription.csv) |
 
 </details>

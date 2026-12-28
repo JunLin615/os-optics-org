@@ -8,7 +8,7 @@ patent:
   publicationId: CH479879
   patentUrl: https://patents.google.com/patent/CH479879/en
   collectionId: patent-examples
-  recordId: patent-ch479879-ex01
+  recordId: lens-a456dfe44869
   siblingRecordIds: []
   claimMode: patent_reference
   eflMm: 134.98
@@ -23,7 +23,6 @@ patent:
   r2BundleUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-ch479879-ex01/c1/bundle.json
   r2PrescriptionCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-ch479879-ex01/c1/prescription.csv
   r2MtfCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-ch479879-ex01/c1/mtf_freq.csv
-  githubRecordUrl: https://github.com/JunLin615/os-optics-lens/tree/main/collections/patent-examples/patent-ch479879-ex01
 ---
 
 AI Optical Design works best when every lens prescription is verified directly by deterministic ray tracing and diffraction physics. For this Lens Design evaluation, OS Optics (`os-optics`) reconstructs the published CH479879 numerical example into a 4-element, 4-group 134.98 mm f/2.8 full-frame telephoto lens with a 10.0° half-field and a 129.42 mm total track. At 587.6 nm on axis, OS Optics measures 0.770 tangential and 0.776 sagittal diffraction MTF at 10 lp/mm. With four airspaced all-spherical elements and a 68.46 mm back focal clearance, this prescription offers a clean study of crown-flint dispersion pairing in Abbe space and how stop placement modulates axial color and spherical aberration.

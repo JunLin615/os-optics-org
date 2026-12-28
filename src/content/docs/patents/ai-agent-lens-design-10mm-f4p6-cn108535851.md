@@ -8,9 +8,9 @@ patent:
   publicationId: CN108535851
   patentUrl: https://patents.google.com/patent/CN108535851/en
   collectionId: patent-examples
-  recordId: patent-cn108535851-ex01-p1
+  recordId: lens-ee1282602834
   siblingRecordIds:
-  - patent-cn108535851-ex01-p3
+  - lens-8337f0a8e159
   claimMode: patent_reference
   eflMm: 10.4
   fNumber: 4.6
@@ -24,7 +24,6 @@ patent:
   r2BundleUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p1/c1/bundle.json
   r2PrescriptionCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p1/c1/prescription.csv
   r2MtfCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p1/c1/mtf_freq.csv
-  githubRecordUrl: https://github.com/JunLin615/os-optics-lens/tree/main/collections/patent-examples/patent-cn108535851-ex01-p1
 ---
 
 An AI Agent Lens Design workflow earns trust when it can rebuild a published wide-angle prescription and interrogate its glass choices directly. Here OS Optics (os-optics) reconstructs CN108535851 numerical example 1 as an 11-element, 7-group lens with a 10.4 mm focal length, f/4.6 aperture, 65.5° half-field, 100.75 mm total track, and a 27-surface prescription. The evaluation centers on dispersion: ten catalog glasses span Abbe numbers from 20.93 to 81.84, and the cementings pair high-index flints against crown-like low-dispersion glass. On axis at 587.6 nm, OS Optics reports 0.962 tangential and 0.964 sagittal diffraction MTF at 10 lp/mm, and a 1.06 µm RMS spot radius that sits inside the 3.4 µm Airy radius.
@@ -145,14 +144,14 @@ The spot grid sharpens the same conclusion. At f/4.6 the Airy radius is 3.4 µm,
 
 ## Related Patent Embodiment
 
-CN108535851 also carries a second transcribed state, `patent-cn108535851-ex01-p3`, recorded in the same patent-examples collection. That record is an 11-element embodiment at a longer 17.47 mm focal length, f/5.8, and a 50.8° half-field, with OS Optics reporting 0.84 MTF at 30 lp/mm and 0% maximum distortion. Read against the 10.4 mm state evaluated here, the longer focal length and smaller aperture reduce the field angle and relax the aberration load, while the same eleven-member architecture carries both. An AI Agent Lens Design comparison of the two records therefore separates the contribution of the focal length and aperture from the contribution of the glass palette, because the crown-flint choices are shared.
+CN108535851 also carries a second transcribed state, [`lens-8337f0a8e159`](https://github.com/JunLin615/os-optics-lens/tree/main/records/83/lens-8337f0a8e159), recorded in the same patent-examples collection. That record is an 11-element embodiment at a longer 17.47 mm focal length, f/5.8, and a 50.8° half-field, with OS Optics reporting 0.84 MTF at 30 lp/mm and 0% maximum distortion. Read against the 10.4 mm state evaluated here, the longer focal length and smaller aperture reduce the field angle and relax the aberration load, while the same eleven-member architecture carries both. An AI Agent Lens Design comparison of the two records therefore separates the contribution of the focal length and aperture from the contribution of the glass palette, because the crown-flint choices are shared.
 
 <details>
 <summary>Additional Patent Embodiments (1 related designs in this patent family)</summary>
 
 | Embodiment Record | EFL (mm) | F/# | Half-FOV (deg) | Elements | MTF @ 30 lp/mm | Max Distortion (%) | Raw Data |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `patent-cn108535851-ex01-p3` | 17.47 | f/5.8 | 50.8 | 11 | 0.84 | 0 | [JSON](https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p3/c1/bundle.json) · [CSV](https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p3/c1/prescription.csv) |
+| [`lens-8337f0a8e159`](https://github.com/JunLin615/os-optics-lens/tree/main/records/83/lens-8337f0a8e159) | 17.47 | f/5.8 | 50.8 | 11 | 0.84 | 0 | [JSON](https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p3/c1/bundle.json) · [CSV](https://assets.os-optics.org/data/lens/patent-examples/patent-cn108535851-ex01-p3/c1/prescription.csv) |
 
 </details>
 
@@ -189,4 +188,4 @@ run = run_optical_project(placed["project"], output_dir="runs/cn108535851")
 print("run status:", run.status.value)
 ```
 
-Between the Abbe separation, the height-weighted color budget, and an on-axis spot that sits at 0.31 of the Airy radius, the CN108535851 example 1 record is a clean test case for glass-driven lens design. OS Optics reproduces the 27-surface stack exactly, and the paired state `patent-cn108535851-ex01-p3` shows how the same palette behaves at a longer focal length and smaller aperture.
+Between the Abbe separation, the height-weighted color budget, and an on-axis spot that sits at 0.31 of the Airy radius, the CN108535851 example 1 record is a clean test case for glass-driven lens design. OS Optics reproduces the 27-surface stack exactly, and the paired state [`lens-8337f0a8e159`](https://github.com/JunLin615/os-optics-lens/tree/main/records/83/lens-8337f0a8e159) shows how the same palette behaves at a longer focal length and smaller aperture.

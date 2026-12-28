@@ -41,17 +41,20 @@ export const GET: APIRoute = async () => {
         r2_bundle_url: p.r2BundleUrl ?? null,
         r2_prescription_csv_url: p.r2PrescriptionCsvUrl ?? null,
         r2_mtf_csv_url: p.r2MtfCsvUrl ?? null,
-        github_record_url: p.githubRecordUrl ?? null,
+        github_record_url: p.githubRecordUrl,
+        github_sibling_record_urls: p.siblingRecordUrls,
       },
       engine_version: p.engineVersion ?? null,
-      updated_at: entry.data.updatedAt
-        ? new Date(entry.data.updatedAt).toISOString()
-        : null,
+      updated_at: p.datasetUpdatedAt?.toISOString() ?? null,
+      unknown_benchmark_fields: [
+        ...(!p.engineVersion ? ["engine_version"] : []),
+        ...(!p.datasetUpdatedAt ? ["updated_at"] : []),
+      ],
     };
   });
 
   const payload = {
-    schema_version: "1.0",
+    schema_version: "1.1",
     site: SITE,
     asset_cdn: "https://assets.os-optics.org",
     generated_at: new Date().toISOString(),
