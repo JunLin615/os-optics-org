@@ -8,7 +8,7 @@ patent:
   publicationId: DE1268404
   patentUrl: https://patents.google.com/patent/DE1268404/en
   collectionId: patent-examples
-  recordId: patent-de1268404-ex02
+  recordId: lens-f516fe6dfb37
   siblingRecordIds: []
   claimMode: patent_reference
   eflMm: 180.05
@@ -23,7 +23,6 @@ patent:
   r2BundleUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-de1268404-ex02/c1/bundle.json
   r2PrescriptionCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-de1268404-ex02/c1/prescription.csv
   r2MtfCsvUrl: https://assets.os-optics.org/data/lens/patent-examples/patent-de1268404-ex02/c1/mtf_freq.csv
-  githubRecordUrl: https://github.com/JunLin615/os-optics-lens/tree/main/collections/patent-examples/patent-de1268404-ex02
 ---
 
 MCP Optical Design turns a reconstruction of the published DE1268404 prescription into a 180.05 mm, f/2.8 full-frame lens and asks what its diffraction MTF says about the wavefront. OS Optics (`os-optics`) evaluates the design across a 7.0° half-field with four airspaced all-spherical elements in four groups, nine surfaces, and a 174.91 mm total track. On the axis at 587.6 nm, OS Optics reports 0.861 tangential and 0.867 sagittal diffraction MTF at 10 lp/mm, easing to 0.476 and 0.489 at 30 lp/mm, with a 12.58 µm RMS spot radius against a 2.09 µm Airy disk.

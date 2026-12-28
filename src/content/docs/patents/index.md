@@ -22,3 +22,12 @@ The **OS Optics Patent Benchmark Library** provides reproducible, physics-verifi
 AI agents and automated Python pipelines can query the live catalog of published patent benchmarks at:
 
 - [`https://os-optics.org/patents/index.json`](/patents/index.json)
+
+In catalog 1.1, `record_id` identifies the native Lens Project. The links in
+`assets.github_sibling_record_urls` follow the order of `sibling_record_ids`.
+Use the dataset URLs as supplied. Their original storage keys differ from Lens IDs.
+
+For these eight benchmarks the producing Engine revision and dataset update date
+remain unconfirmed. Each entry lists missing values in `unknown_benchmark_fields`
+and returns `null` for them. Article dates, Lens revisions and the catalog build
+time describe separate events.
